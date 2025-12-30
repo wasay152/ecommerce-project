@@ -1,0 +1,27 @@
+/* Contact Page Responsive */
+@media (max-width: 992px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-hero {
+        padding: 60px 0;
+    }
+
+    .contact-hero h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .contact-form-section,
+    .contact-info-section {
+        padding: 25px;
+    }
+
+    .map-placeholder {
+        height: 200px;
+    }
+}

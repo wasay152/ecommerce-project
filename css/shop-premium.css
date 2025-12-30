@@ -1,0 +1,582 @@
+/* === PREMIUM SHOP PAGE STYLES === */
+
+/* 1. Layout & Sidebar */
+.shop-layout {
+    display: flex;
+    gap: 40px;
+    position: relative;
+    padding-top: 20px;
+}
+
+.shop-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    position: sticky;
+    top: 100px;
+    /* Header height + spacing */
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 90;
+}
+
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.filters-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--primary-color);
+    letter-spacing: 0.5px;
+}
+
+.close-filters {
+    display: none;
+    /* Mobile only */
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.filter-group {
+    margin-bottom: 30px;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.filter-group h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Category Links */
+.filter-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.filter-group ul li {
+    margin-bottom: 8px;
+}
+
+.filter-group ul li a {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.filter-group ul li a:hover,
+.filter-group ul li a.active {
+    background-color: #f8f8f8;
+    color: var(--primary-color);
+    font-weight: 500;
+    padding-left: 16px;
+    /* Subtle slide */
+}
+
+.filter-group ul li a span {
+    color: #999;
+    font-size: 0.85rem;
+}
+
+/* Price Range Slider */
+input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    margin: 10px 0;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    margin-top: -7px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: #eee;
+    border-radius: 2px;
+}
+
+/* Size Selector */
+.size-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.size-selector button {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 0;
+    width: 40px;
+    text-align: center;
+    border-radius: 4px;
+    /* Soft square */
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    box-shadow: none;
+}
+
+.size-selector button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: none;
+}
+
+.size-selector button.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+/* Color Options */
+.color-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.color-option.selected {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--primary-color);
+}
+
+.color-option.selected::after {
+    content: '\2713';
+    /* Checkmark */
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 2. Products Section & Header */
+.products-section {
+    flex-grow: 1;
+}
+
+.shop-header {
+    background: var(--white);
+    margin-bottom: 30px;
+    border-radius: var(--radius-lg);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.result-count {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.sort-select {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    /* Pill shape */
+    background-color: var(--white);
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin: 0;
+    min-width: 180px;
+}
+
+.sort-select:hover {
+    border-color: var(--primary-color);
+}
+
+/* Active Filters */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-tag {
+    background-color: #f0f0f0;
+    color: var(--text-primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.filter-tag i {
+    cursor: pointer;
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.filter-tag i:hover {
+    color: var(--error-color);
+}
+
+/* 3. Product Grid & Cards (Enhancements) */
+.product-grid {
+    gap: 30px;
+    /* Increased gap */
+}
+
+.product-card {
+    box-shadow: none;
+    /* Clean start */
+    border: 1px solid #f0f0f0;
+    overflow: visible;
+    /* For shadows */
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    border-color: transparent;
+    z-index: 10;
+}
+
+.product-image-container {
+    background-color: #f7f7f7;
+    margin-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4;
+}
+
+.product-info {
+    padding: 18px;
+    background: var(--white);
+    border-radius: 0 0 12px 12px;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.product-info .price {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Add to Cart - Slide Up Reveal */
+.btn-add-to-cart {
+    /* Override existing */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    padding: 15px;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(4px);
+    transform: translateY(100%);
+    opacity: 1;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.product-image-container:hover .btn-add-to-cart {
+    transform: translateY(0);
+}
+
+/* Quick View & Wishlist repositioning */
+.quick-view-icon,
+.add-to-wishlist {
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    z-index: 6;
+}
+
+.quick-view-icon:hover,
+.add-to-wishlist:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* 4. Pagination */
+.pagination {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Wrap if needed */
+    gap: 8px;
+}
+
+.page-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    /* Prevent compression */
+}
+
+.page-btn:hover,
+.page-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f5f5f5;
+    color: #ccc;
+    border-color: #eee;
+}
+
+@media (max-width: 480px) {
+    .pagination {
+        gap: 6px;
+    }
+
+    .page-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+
+    /* Hide middle pages on very small screens to prevent overflow */
+    /* Show Prev, Next, First few, Last */
+    /* Note: This is a CSS-only approximation. Real pagination truncation requires JS. */
+    .page-btn:not(.prev-btn):not(.next-btn) {
+        display: none;
+    }
+
+    .page-btn:nth-child(2),
+    /* Page 1 (after prev) */
+    .page-btn:nth-child(3),
+    /* Page 2 */
+    .page-btn:nth-child(4),
+    /* Page 3 */
+    .page-btn:nth-last-child(2),
+    /* Last Page (before next) */
+    .page-btn.active {
+        /* Always show active */
+        display: flex;
+    }
+}
+
+/* 5. Loading Skeleton */
+.skeleton {
+    background: #eee;
+    background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+    border-radius: 5px;
+    background-size: 200% 100%;
+    animation: 1.5s shine linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+.skeleton-card {
+    height: 480px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* 6. Mobile Filters (Bottom Sheet) */
+.filter-toggle-btn {
+    display: none;
+    /* Desktop */
+}
+
+@media (max-width: 992px) {
+    .shop-layout {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .shop-sidebar {
+        /* Mobile Modal Style: Bottom Sheet */
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 85vh;
+        /* Max height */
+        z-index: 2000;
+        transform: translateY(110%);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.2);
+        padding: 0;
+        /* Reset padding for flex layout inside */
+        display: flex;
+        flex-direction: column;
+        /* Improved transition */
+        transition: transform 0.3s ease;
+    }
+
+    .shop-sidebar.active {
+        transform: translateY(0);
+    }
+
+    /* internal layout of sidebar for sticky footer */
+    .filters-header {
+        padding: 20px 25px;
+        margin: 0;
+        border-bottom: 1px solid #eee;
+        flex-shrink: 0;
+    }
+
+    .filters-content {
+        padding: 25px;
+        overflow-y: auto;
+        flex-grow: 1;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filters-footer {
+        padding: 20px 25px;
+        background: var(--white);
+        border-top: 1px solid #eee;
+        flex-shrink: 0;
+        /* Sticky at bottom visually inside flex container */
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+        /* iOS safe area */
+    }
+
+    .filters-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 1999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .filters-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .close-filters {
+        display: block;
+    }
+
+    /* Floating Filter Button */
+    .filter-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        /* As requested */
+        background: var(--secondary-color);
+        /* #8b7355 */
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        font-weight: 500;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        width: auto;
+    }
+
+    .filter-toggle-btn:hover {
+        transform: translateX(-50%) translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking - E-Commerce Clothing Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>E-Store</h1>
+                    </a>
+                </div>
+                <nav>
+                    <ul class="menu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-icons">
+                    <i class="fas fa-search search-icon"></i>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">2</span>
+                    </a>
+                    <a href="login.html"><i class="fas fa-user user-icon"></i></a>
+                    <i class="fas fa-bars hamburger-icon"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div class="hamburger-menu-overlay"></div>
+
+        <div class="hamburger-menu">
+            <div class="menu-header">
+                <h2>Menu</h2>
+                <i class="fas fa-times close-icon"></i>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="dashboard.html">My Account</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="order-tracking-page">
+        <div class="breadcrumbs">
+            <div class="container">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="dashboard.html">My Account</a></li>
+                    <li>Order Tracking</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="order-tracking-section" style="padding-top: 0;">
+            <div class="container">
+                <div class="dashboard-layout">
+                    <aside class="sidebar">
+                        <h3>My Account</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="dashboard.html">Dashboard</a></li>
+                            <li><a href="order-history.html" class="active">My Orders</a></li>
+                            <li><a href="profile-settings.html">Profile Settings</a></li>
+                            <li><a href="#">Addresses</a></li>
+                            <li><a href="#">Logout</a></li>
+                        </ul>
+                    </aside>
+                    <section class="main-content">
+                        <h2>Order Tracking: #ORD12344</h2>
+
+                        <div class="tracking-container"
+                            style="background: var(--white); padding: 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+                            <div class="order-meta"
+                                style="display: flex; justify-content: space-between; margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
+                                <div>
+                                    <span
+                                        style="display: block; font-size: 0.9rem; color: var(--text-secondary);">Estimated
+                                        Delivery</span>
+                                    <strong style="font-size: 1.1rem; color: var(--primary-color);">Dec 14,
+                                        2025</strong>
+                                </div>
+                                <div>
+                                    <span
+                                        style="display: block; font-size: 0.9rem; color: var(--text-secondary);">Shipping
+                                        Carrier</span>
+                                    <strong style="font-size: 1.1rem; color: var(--primary-color);">FedEx</strong>
+                                </div>
+                                <div>
+                                    <span
+                                        style="display: block; font-size: 0.9rem; color: var(--text-secondary);">Status</span>
+                                    <span class="status-badge shipped">Shipped</span>
+                                </div>
+                            </div>
+
+                            <div class="tracking-progress">
+                                <ul class="progress-timeline">
+                                    <li class="completed">
+                                        <div class="icon"><i class="fas fa-check"></i></div>
+                                        <div class="content">
+                                            <h4>Order Placed</h4>
+                                            <p>Dec 08, 2025, 09:30 AM</p>
+                                        </div>
+                                    </li>
+                                    <li class="completed">
+                                        <div class="icon"><i class="fas fa-check"></i></div>
+                                        <div class="content">
+                                            <h4>Payment Confirmed</h4>
+                                            <p>Dec 08, 2025, 09:35 AM</p>
+                                        </div>
+                                    </li>
+                                    <li class="completed">
+                                        <div class="icon"><i class="fas fa-box-open"></i></div>
+                                        <div class="content">
+                                            <h4>Order Packed</h4>
+                                            <p>Dec 09, 2025, 11:00 AM</p>
+                                        </div>
+                                    </li>
+                                    <li class="in-progress">
+                                        <div class="icon"><i class="fas fa-truck-moving"></i></div>
+                                        <div class="content">
+                                            <h4>Shipped</h4>
+                                            <p>Dec 10, 2025, 02:15 PM - In Transit</p>
+                                        </div>
+                                    </li>
+                                    <li class="pending">
+                                        <div class="icon"><i class="fas fa-home"></i></div>
+                                        <div class="content">
+                                            <h4>Out for Delivery</h4>
+                                            <p>Pending</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

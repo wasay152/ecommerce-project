@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - E-Commerce Clothing Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 30px;
+        }
+
+        .cart-table th {
+            padding: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            background: #f9f9f9;
+        }
+
+        .cart-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-product img {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+        }
+
+        .cart-summary {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        @media(max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>E-Store</h1>
+                    </a>
+                </div>
+                <nav>
+                    <ul class="menu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="shop.html?filter=new">New Arrivals</a></li>
+                        <li><a href="#">Sale</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-icons">
+                    <i class="fas fa-search search-icon"></i>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">2</span>
+                    </a>
+                    <a href="login.html"><i class="fas fa-user user-icon"></i></a>
+                </div>
+            </div>
+            <!-- Mobile Menu Overlay -->
+            <div class="hamburger-menu-overlay"></div>
+
+            <div class="hamburger-menu">
+                <div class="menu-header">
+                    <h2>Menu</h2>
+                    <i class="fas fa-times close-icon"></i>
+                </div>
+                <ul class="mobile-nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="shop.html?filter=new">New Arrivals</a></li>
+                    <li><a href="shop.html?filter=sale">Sale</a></li>
+                    <li><a href="dashboard.html">My Account</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <main class="cart-page">
+                <div class="breadcrumbs">
+                    <div class="container">
+                        <ul>
+                            <li><a href="../index.html">Home</a></li>
+                            <li>Shopping Cart</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <section class="cart-content" style="padding-top: 0;">
+                    <div class="container">
+                        <div class="cart-layout">
+                            <div class="cart-items">
+                                <table class="cart-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Quantity</th>
+                                            <th>Subtotal</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="cart-product">
+                                                    <img src="../images/placeholder-product1.jpg" alt="Product">
+                                                    <div>
+                                                        <h4 style="margin: 0 0 5px 0;">Stylish T-Shirt</h4>
+                                                        <p
+                                                            style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                                                            Size: L, Color: Black</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>$45.00</td>
+                                            <td>
+                                                <div class="quantity-control">
+                                                    <button>-</button>
+                                                    <input type="number" value="1" readonly
+                                                        style="width: 40px; margin: 0; padding: 5px;">
+                                                    <button>+</button>
+                                                </div>
+                                            </td>
+                                            <td style="font-weight: 600;">$45.00</td>
+                                            <td><i class="fas fa-trash-alt"
+                                                    style="color: var(--error-color); cursor: pointer;"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="cart-product">
+                                                    <img src="../images/placeholder-product2.jpg" alt="Product">
+                                                    <div>
+                                                        <h4 style="margin: 0 0 5px 0;">Classic Jeans</h4>
+                                                        <p
+                                                            style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                                                            Size: 32, Color: Blue</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>$75.00</td>
+                                            <td>
+                                                <div class="quantity-control">
+                                                    <button>-</button>
+                                                    <input type="number" value="1" readonly
+                                                        style="width: 40px; margin: 0; padding: 5px;">
+                                                    <button>+</button>
+                                                </div>
+                                            </td>
+                                            <td style="font-weight: 600;">$75.00</td>
+                                            <td><i class="fas fa-trash-alt"
+                                                    style="color: var(--error-color); cursor: pointer;"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <a href="shop.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Continue
+                                    Shopping</a>
+                            </div>
+
+                            <div class="cart-summary">
+                                <h3>Order Summary</h3>
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span>$120.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping</span>
+                                    <span>$10.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax</span>
+                                    <span>$0.00</span>
+                                </div>
+                                <div class="summary-total">
+                                    <span>Total</span>
+                                    <span>$130.00</span>
+                                </div>
+                                <a href="checkout.html" class="cta-button"
+                                    style="display: block; width: 100%; margin-top: 20px; text-align: center;">Proceed
+                                    to
+                                    Checkout</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <script src="../js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - E-Commerce Clothing Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>E-Store</h1>
+                    </a>
+                </div>
+                <nav>
+                    <ul class="menu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="shop.html?filter=new">New Arrivals</a></li>
+                        <li><a href="shop.html?filter=sale">Sale</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-icons">
+                    <i class="fas fa-search search-icon"></i>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">2</span>
+                    </a>
+                    <a href="login.html"><i class="fas fa-user user-icon"></i></a>
+                    <i class="fas fa-bars hamburger-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="hamburger-menu-overlay"></div>
+
+        <div class="hamburger-menu">
+            <div class="menu-header">
+                <h2>Menu</h2>
+                <i class="fas fa-times close-icon"></i>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="shop.html?filter=new">New Arrivals</a></li>
+                <li><a href="shop.html?filter=sale">Sale</a></li>
+                <li><a href="dashboard.html">My Account</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="dashboard-page">
+        <div class="breadcrumbs">
+            <div class="container">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li>My Account</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="dashboard-section" style="padding-top: 0;">
+            <div class="container">
+                <div class="dashboard-layout">
+                    <aside class="sidebar">
+                        <h3>My Account</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                            <li><a href="order-history.html">My Orders</a></li>
+                            <li><a href="profile-settings.html">Profile Settings</a></li>
+                            <li><a href="#">Addresses</a></li>
+                            <li><a href="#">Logout</a></li>
+                        </ul>
+                    </aside>
+                    <section class="main-content">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                            <h2>Dashboard</h2>
+                            <span style="color: var(--text-secondary);">Welcome, <strong
+                                    style="color: var(--primary-color);">John Doe</strong></span>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4>Total Orders</h4>
+                                <p>15</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Pending Orders</h4>
+                                <p>2</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Total Spent</h4>
+                                <p>$1,250</p>
+                            </div>
+                        </div>
+
+                        <div class="recent-orders">
+                            <h3>Recent Orders</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD12345</td>
+                                        <td>Dec 10, 2025</td>
+                                        <td>3</td>
+                                        <td>$135.00</td>
+                                        <td><span class="status-badge delivered">Delivered</span></td>
+                                        <td><a href="order-tracking.html" class="btn btn-sm btn-outline">View</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD12344</td>
+                                        <td>Dec 08, 2025</td>
+                                        <td>2</td>
+                                        <td>$75.00</td>
+                                        <td><span class="status-badge shipped">Shipped</span></td>
+                                        <td><a href="order-tracking.html" class="btn btn-sm btn-outline">View</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD12343</td>
+                                        <td>Dec 05, 2025</td>
+                                        <td>1</td>
+                                        <td>$45.00</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td><a href="order-tracking.html" class="btn btn-sm btn-outline">View</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
